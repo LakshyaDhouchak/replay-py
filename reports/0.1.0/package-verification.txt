@@ -1,0 +1,34 @@
+# Package verification (build host: Linux x86_64, offline)
+# Built with setuptools.build_meta (the 'build' frontend was not installed).
+
+## dist contents
+total 308
+-rw-r--r-- 1 root root 182477 Dec  6 22:50 replay_py-0.1.0-py3-none-any.whl
+-rw-r--r-- 1 root root 129993 Dec  6 22:50 replay_py-0.1.0.tar.gz
+a54d7de9baf7c5e3cb41da7444bbe081b4f1f76ab037e59459bdb240c8e41b6b  replay_py-0.1.0-py3-none-any.whl
+82fbf821d175ecb874943207b3428fbea551504b58c857d0c822b15628553129  replay_py-0.1.0.tar.gz
+
+## wheel entries that are caches/snapshots/venvs (expect 0)
+0
+
+## clean venv py3.12: install wheel (no system site-packages)
+Successfully installed replay-py-0.1.0
+replay 0.1.0
+replay init exit 0
+No snapshots found.
+replay list exit 0
+Nothing to clean: no snapshots are older than 30 day(s).
+clean --dry-run exit 0
+
+## clean venv py3.13: install wheel (no system site-packages)
+Successfully installed replay-py-0.1.0
+replay 0.1.0
+replay init exit 0
+No snapshots found.
+replay list exit 0
+Nothing to clean: no snapshots are older than 30 day(s).
+clean --dry-run exit 0
+
+## sdist install (py3.13, system-site-packages for setuptools, --no-build-isolation)
+Successfully installed replay-py-0.1.0
+replay 0.1.0

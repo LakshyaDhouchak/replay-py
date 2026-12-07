@@ -1,0 +1,30 @@
+.....s............................................................s.ssss [  7%]
+s.s.....sssssssss....................................................... [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 54%]
+.............................................s.......................... [ 62%]
+........................................................................ [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+.....................................................                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/compatibility/test_framework_compatibility.py:115: could not import 'fastapi': No module named 'fastapi'
+SKIPPED [1] tests/security/test_docker_backend.py:24: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:40: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:56: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:76: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:96: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:111: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:143: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:285: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:305: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:326: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:340: Docker sandbox is unavailable
+SKIPPED [1] tests/security/test_docker_backend.py:354: Docker sandbox is unavailable
+SKIPPED [4] tests/security/test_docker_execution_result.py: Docker sandbox is unavailable
+SKIPPED [1] tests/unit/test_generators.py:258: could not import 'httpx': No module named 'httpx'
+899 passed, 18 skipped in 24.69s

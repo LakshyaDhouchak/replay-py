@@ -1,0 +1,21 @@
+# Hooks run the tools installed by `pip install -e ".[dev]"` so local checks use the
+# exact ruff and mypy versions pinned in pyproject.toml (no separate rev to drift).
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format --check
+        entry: ruff format --check
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy (strict)
+        entry: mypy src/replay scripts
+        language: system
+        types: [python]
+        pass_filenames: false

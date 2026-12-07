@@ -1,0 +1,110 @@
+
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "replay-py"
+version = "0.1.0"
+description = "Local-first, privacy-focused production failure replay and regression test generation for Python"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [
+    { name = "Replay Contributors" }
+]
+keywords = [
+    "testing",
+    "pytest",
+    "regression-testing",
+    "replay",
+    "debugging",
+    "fastapi",
+    "starlette"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Debuggers"
+]
+dependencies = []
+
+[project.optional-dependencies]
+fastapi = [
+    "fastapi>=0.100"
+]
+starlette = [
+    "starlette>=0.27"
+]
+pytest = [
+    "pytest>=8.0"
+]
+dev = [
+    "pytest>=8.0",
+    "starlette>=0.27",
+    "httpx>=0.27",
+    "build>=1.2",
+    "ruff>=0.17,<0.18",
+    "mypy>=2.4,<2.5"
+]
+all = [
+    "fastapi>=0.100",
+    "starlette>=0.27",
+    "pytest>=8.0"
+]
+
+[project.scripts]
+replay = "replay.cli.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+replay = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "docker: requires a working Linux Docker engine and the pinned sandbox image",
+    "linux_sandbox: requires namespaces, seccomp and writable cgroups (native backend)",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B"
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src:tests"
+
+[[tool.mypy.overrides]]
+module = "asgi_helpers"
+follow_imports = "skip"

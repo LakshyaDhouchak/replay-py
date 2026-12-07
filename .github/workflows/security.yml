@@ -1,0 +1,75 @@
+name: Sandbox Security
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-security:
+    name: Docker sandbox tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project and test dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Verify Docker
+        run: docker info
+
+      - name: Pull pinned sandbox image
+        run: >-
+          docker pull
+          python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+
+      - name: Run Docker security tests
+        env:
+          REPLAY_REQUIRE_SANDBOX: docker
+        run: python -m pytest tests/security -q -m docker
+
+      - name: Check for leftover Replay containers
+        if: always()
+        run: |
+          containers="$(docker ps -aq --filter "name=replay-")"
+          if [ -n "$containers" ]; then
+            docker ps -a --filter "name=replay-"
+            docker rm --force $containers
+            exit 1
+          fi
+  linux-sandbox:
+    name: Native Linux sandbox tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project and test dependencies
+        run: python -m pip install -e ".[dev]"
+
+      # Namespaces, pivot_root and cgroup limits need root. REPLAY_REQUIRE_SANDBOX
+      # makes an unavailable backend a failure instead of a silent skip.
+      - name: Run native sandbox tests as root
+        run: >-
+          sudo -E env "PATH=$PATH" REPLAY_REQUIRE_SANDBOX=linux
+          python -m pytest tests/security tests/integration -q -m linux_sandbox

@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Replay does not behave as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste production snapshots, secrets or tokens here.
+        For security problems use the private process in SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Replay version
+      description: Output of `replay --version`
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Python version and Linux distribution
+      placeholder: "Python 3.12.x, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal steps to reproduce
+      description: Commands run and their output, with any sensitive values removed.
+    validations:
+      required: true
