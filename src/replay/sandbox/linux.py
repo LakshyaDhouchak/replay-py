@@ -192,6 +192,11 @@ class LinuxSandboxBackend(ResultSandboxBackend):
                     + (status or "launcher exited without a status")
                 )
             code = run.returncode
+            if code < 0:
+                # The launcher itself was killed by a signal (for example the
+                # cgroup OOM killer, which kills the whole group). Report it
+                # the way a shell and the Docker backend do: 128 + signal.
+                code = 128 - code
             if code == 137 and cgroup.oom_killed():
                 run_stderr = run.stderr + b"\n[replay-sandbox] killed: memory limit exceeded\n"
             else:
