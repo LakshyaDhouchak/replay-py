@@ -14,11 +14,6 @@ authors = [
     { name = "Lakshya", email = "lakshya10171@gmail.com" }
 ]
 
-[project.urls]
-Homepage = "https://github.com/LakshyaDhouchak/replay-py"
-Repository = "https://github.com/LakshyaDhouchak/replay-py"
-Issues = "https://github.com/LakshyaDhouchak/replay-py/issues"
-
 keywords = [
     "testing",
     "pytest",
@@ -40,6 +35,11 @@ classifiers = [
     "Topic :: Software Development :: Debuggers"
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/LakshyaDhouchak/replay-py"
+Repository = "https://github.com/LakshyaDhouchak/replay-py"
+Issues = "https://github.com/LakshyaDhouchak/replay-py/issues"
 
 [project.optional-dependencies]
 fastapi = [
