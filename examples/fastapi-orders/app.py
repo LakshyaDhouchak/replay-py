@@ -12,7 +12,7 @@ line to apply and revert the fix, so keep that line exactly as it is.
 
 import math
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel
 
 from replay.sdk import instrument_fastapi

@@ -16,7 +16,6 @@ import time
 from pathlib import Path
 
 import asgi_helpers as h
-
 from replay.integrations.asgi import instrument_asgi
 from replay.snapshots.storage import SnapshotStore
 
@@ -36,8 +35,11 @@ def _per_call_ms(fn, count: int, repeats: int = 5) -> dict[str, float]:  # type:
         for _ in range(count):
             fn()
         runs.append((time.perf_counter() - start) / count * 1000)
-    return {"median_ms": round(statistics.median(runs), 4), "min_ms": round(min(runs), 4),
-            "max_ms": round(max(runs), 4)}
+    return {
+        "median_ms": round(statistics.median(runs), 4),
+        "min_ms": round(min(runs), 4),
+        "max_ms": round(max(runs), 4),
+    }
 
 
 def main() -> int:
@@ -53,8 +55,11 @@ def main() -> int:
         bare = _per_call_ms(lambda: h.call_app(_ok_app, "GET", "/"), 300)
         wrapped_app = instrument_asgi(_ok_app, config=config)
         wrapped = _per_call_ms(lambda: h.call_app(wrapped_app, "GET", "/"), 300)
-        out["happy_path_request"] = {"bare": bare, "with_replay": wrapped,
-            "overhead_median_ms": round(wrapped["median_ms"] - bare["median_ms"], 4)}
+        out["happy_path_request"] = {
+            "bare": bare,
+            "with_replay": wrapped,
+            "overhead_median_ms": round(wrapped["median_ms"] - bare["median_ms"], 4),
+        }
 
         project = tmp / "project"
         h.write_project(project)
@@ -62,17 +67,24 @@ def main() -> int:
         counter = iter(range(10**6))
 
         def failing() -> None:
-            h.call_app(app, "POST", "/orders", query=f"n={next(counter)}".encode(),
+            h.call_app(
+                app,
+                "POST",
+                "/orders",
+                query=f"n={next(counter)}".encode(),
                 headers=[("content-type", "application/json")],
-                body=b'{"item": "book", "quantity": 0, "total": 10}')
+                body=b'{"item": "book", "quantity": 0, "total": 10}',
+            )
 
         out["failing_request_with_capture"] = _per_call_ms(failing, 40)
 
         store = SnapshotStore(config.storage)
         start = time.perf_counter()
         ids = store.list_ids()
-        out["list_ids"] = {"snapshots": len(ids),
-            "ms": round((time.perf_counter() - start) * 1000, 3)}
+        out["list_ids"] = {
+            "snapshots": len(ids),
+            "ms": round((time.perf_counter() - start) * 1000, 3),
+        }
         if ids:
             out["read_one_snapshot"] = _per_call_ms(lambda: store.load(ids[0]), 100)
 
