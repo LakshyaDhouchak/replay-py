@@ -35,5 +35,8 @@ jobs:
       - name: Validate distributions
         run: python -m twine check dist/*
 
+      - name: Publish debug
+        run: ls -la dist && python -m twine check dist/*
+
       - name: Publish to PyPI using trusted publishing
         uses: pypa/gh-action-pypi-publish@release/v1
